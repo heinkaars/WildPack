@@ -5,6 +5,7 @@ import { HomeView } from '../components/home/HomeView';
 import { WelcomePopup } from '../components/WelcomePopup';
 import { QuizAccountPopup } from '../components/quiz/QuizAccountPopup';
 import { useAuth } from '../lib/auth';
+import { QUIZ_NEEDS_ACCOUNT } from '../lib/quiz';
 import { SyncIndicator } from '../components/SyncIndicator';
 import * as db from '../lib/db';
 import { useLifelist } from '../lib/lifelist-store';
@@ -36,7 +37,7 @@ export default function HomeScreen() {
         onOpenProfile={() => router.push('/account')}
         onOpenSpecies={(id) => router.push(`/species/${id}`)}
         onCapture={() => router.push('/capture')}
-        onOpenQuiz={() => (isAnonymous ? setNeedsAccount(true) : router.push('/quiz'))}
+        onOpenQuiz={() => (QUIZ_NEEDS_ACCOUNT && isAnonymous ? setNeedsAccount(true) : router.push('/quiz'))}
         onReplayQuiz={
           __DEV__
             ? async () => {
