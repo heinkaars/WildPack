@@ -11,6 +11,8 @@ import {
   TextLink,
 } from '../../components/AuthScreen';
 import { useAuth } from '../../lib/auth';
+import { goHomeFresh } from '../../lib/navigation';
+import { useOnboarding } from '../../lib/onboarding';
 
 /**
  * The second half of a password reset. A reset is the one thing that genuinely
@@ -20,6 +22,7 @@ import { useAuth } from '../../lib/auth';
 export default function VerifyScreen() {
   const router = useRouter();
   const { requestPasswordReset, resetPassword } = useAuth();
+  const { markComplete } = useOnboarding();
   const params = useLocalSearchParams<{ email?: string }>();
   const email = params.email ?? '';
 
@@ -38,7 +41,9 @@ export default function VerifyScreen() {
     setNotice(null);
     try {
       await resetPassword(email, code.trim(), password);
-      router.dismissTo('/');
+      // A reset signs into an existing account, which is past onboarding (as in sign-in).
+      await markComplete();
+      goHomeFresh(router);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong.');
       setBusy(false);

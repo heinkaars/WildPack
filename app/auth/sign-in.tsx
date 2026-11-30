@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { goHomeFresh } from '../../lib/navigation';
 import { Button, Input } from '../../components/ui';
 import {
   ActionGroup,
@@ -55,7 +56,7 @@ export default function SignInScreen() {
 
       // The lifelist store rebuilds itself around the new account; going back to
       // the root means landing on it once it has.
-      router.dismissTo('/');
+      goHomeFresh(router);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong.');
       setBusy(false);

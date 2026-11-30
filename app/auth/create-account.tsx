@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { goHomeFresh } from '../../lib/navigation';
 import { Button, Input } from '../../components/ui';
 import {
   ActionGroup,
@@ -38,7 +39,7 @@ export default function CreateAccountScreen() {
       // The account this device has been using is now theirs — same lifelist,
       // same everything, just with a way back into it.
       showWelcome({ kind: 'created', email: trimmed });
-      router.dismissTo('/');
+      goHomeFresh(router);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong.');
       setBusy(false);

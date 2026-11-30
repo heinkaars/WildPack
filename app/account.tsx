@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking, Pressable, StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
+import { goHomeFresh } from '../lib/navigation';
 import { ProfileView } from '../components/profile/ProfileView';
 import { Button, Popup, PopupButtons } from '../components/ui';
 import * as db from '../lib/db';
@@ -47,7 +48,10 @@ export default function ProfileScreen() {
 
   async function logOut() {
     await signOut();
-    router.dismissTo('/');
+    // Logging out leaves a fresh guest on this phone (see signOut), so it starts
+    // at the welcome screens, where "I have an account" signs back in.
+    await resetOnboarding();
+    goHomeFresh(router);
   }
 
   async function removeAccount() {

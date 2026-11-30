@@ -3,6 +3,12 @@ import { LifelistEntry } from './types';
 /** How many questions one daily quiz has. */
 export const QUIZ_QUESTIONS = 5;
 
+/**
+ * Whether guests (anonymous accounts) must create an account before the daily
+ * quiz. Off for 1.0; set to true to bring back the Create account pop-up.
+ */
+export const QUIZ_NEEDS_ACCOUNT = false;
+
 export type QuizQuestion = {
   speciesSlug: string;
   speciesName: string;

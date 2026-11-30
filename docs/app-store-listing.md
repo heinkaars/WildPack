@@ -18,8 +18,8 @@ Teaser photos removed from the app, so content rights = No.
 ```
 WildPack
 ```
-8 characters. A web search found no other "WildPack" app; App Store Connect checks this for real
-when you create the app. If it says the name is taken, use the fallback:
+8 characters. **Taken (2026-11-12):** EAS had to create the app as "WildPack (156f9e)" because
+plain "WildPack" is already used, so use the fallback below:
 ```
 WildPack: Wildlife ID
 ```
