@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking, Pressable, StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
+import { goHomeFresh } from '../lib/navigation';
 import { ProfileView } from '../components/profile/ProfileView';
 import { Button, Popup, PopupButtons } from '../components/ui';
 import * as db from '../lib/db';
@@ -47,7 +48,7 @@ export default function ProfileScreen() {
 
   async function logOut() {
     await signOut();
-    router.dismissTo('/');
+    goHomeFresh(router);
   }
 
   async function removeAccount() {

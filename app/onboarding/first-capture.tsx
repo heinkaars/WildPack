@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { goHomeFresh } from '../../lib/navigation';
 import { Button, Docent, docentFromLook, Gradient, PinIcon, SparkIcon } from '../../components/ui';
 import { OnboardingScreen } from '../../components/onboarding/OnboardingScreen';
 import { useLifelist } from '../../lib/lifelist-store';
@@ -57,7 +58,7 @@ export default function FirstCaptureScreen() {
   // The lifelist has to sit under the camera: closing capture, and finishing a
   // capture, both return to it.
   function goToCapture() {
-    router.replace('/');
+    goHomeFresh(router);
     router.push('/capture');
   }
 
@@ -94,7 +95,7 @@ export default function FirstCaptureScreen() {
       footer={
         <>
           <Button label="Let’s capture!" onPress={handleCapture} />
-          <Button label="Maybe later" variant="outline" onPress={() => router.replace('/')} />
+          <Button label="Maybe later" variant="outline" onPress={() => goHomeFresh(router)} />
         </>
       }
     >
