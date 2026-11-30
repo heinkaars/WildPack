@@ -48,6 +48,9 @@ export default function ProfileScreen() {
 
   async function logOut() {
     await signOut();
+    // Logging out leaves a fresh guest on this phone (see signOut), so it starts
+    // at the welcome screens, where "I have an account" signs back in.
+    await resetOnboarding();
     goHomeFresh(router);
   }
 
